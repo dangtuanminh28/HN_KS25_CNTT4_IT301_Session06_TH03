@@ -20,6 +20,7 @@ def money(amount):
     return f"{amount:,}".replace(",", ".") + "đ"
 
 
+
 def add_order(orders, code, amount_text):
     """Thêm đơn mới trạng thái "MOI" vào cuối. Lỗi: "Mã đơn phải có dạng PC và 4 chữ số", "Số tiền phải là số nguyên dương"."""
     code = code.strip().upper()
@@ -57,7 +58,9 @@ def compact(orders):
     for read in range(len(orders)):
         if orders[read][1] == "MOI":
             if read != write:
-                orders[write], orders[read] = orders[read], orders[write]
+                temp = orders[write]
+                orders[write] = orders[read]
+                orders[read] = temp
                 assignments += 2
             write += 1
     return write, assignments

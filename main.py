@@ -47,7 +47,9 @@ def clean_menu(orders):
     if len(orders) == 0:
         print("Chưa có đơn nào.")
         return
-    print("1. Bỏ đơn hủy  2. Gộp đơn trùng liền nhau  3. Đảo thứ tự")
+    print("1. Bỏ đơn hủy")
+    print("2. Gộp đơn trùng liền nhau")
+    print("3. Đảo thứ tự")
     choice = input("Chọn thao tác: ").strip()
     if choice == "1":
         removed = drop_cancelled(orders)
@@ -65,7 +67,8 @@ def clean_menu(orders):
 def main():
     """Vòng lặp menu: đọc lựa chọn 1-5; lỗi dữ liệu in "Lỗi: <thông báo>"."""
     orders = make_orders()
-    while True: 
+    while True:
+        show_menu()
         choice = input("Chọn chức năng(1-5): ").strip()
         if choice == '1':
             show_orders(orders)
